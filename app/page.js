@@ -141,7 +141,7 @@ export default function Page() {
       </header>
 
       <section className="hero">
-        <h1>விளையாட்டுப் போட்டிகள்<small>ATS Games &amp; Registration</small></h1>
+        <h1>ATS முப்பெரும் விழா விளையாட்டுகள்<small>ATS Muperum Vizha Games</small></h1>
         <p className="date">{EVENT.ta} · {EVENT.en}</p>
       </section>
 
