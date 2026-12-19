@@ -1,4 +1,5 @@
 import { GAMES, EVENT } from '../lib/games';
+import MoreGames from '../components/MoreGames';
 
 function StepButton({ step, n }) {
   if (!step.form) return <span className="cta cta-soon">விரைவில் · Opening soon</span>;
@@ -9,11 +10,17 @@ function StepButton({ step, n }) {
   );
 }
 
+// Title: Tamil name with the English under it, or just the English name.
+function Title({ game }) {
+  return game.ta ? <h2>{game.ta}<small>{game.en}</small></h2> : <h2 className="en-only">{game.en}</h2>;
+}
+
 function CardTop({ game, index }) {
   return (
     <>
       <div className="card-photo">
-        <img src={game.img} alt="" loading={index < 2 ? 'eager' : 'lazy'} decoding="async" />
+        <img src={game.img} alt="" loading="lazy" decoding="async" />
+        <span className="card-rays" aria-hidden="true" />
         <span className="who">{game.who.ta}<small>{game.who.en}</small></span>
         {game.badge && <span className="badge">{game.badge}</span>}
       </div>
@@ -27,9 +34,10 @@ function GameCard({ game, index }) {
     return (
       <li className="card-item" style={{ '--i': index }}>
         <div className="card card-steps">
+          <span className="card-shine" aria-hidden="true" />
           <CardTop game={game} index={index} />
           <div className="card-body">
-            <h2>{game.ta}<small>{game.en}</small></h2>
+            <Title game={game} />
             {game.note && <p className="note">{game.note.ta}<span>{game.note.en}</span></p>}
             <ol className="steps">
               {game.steps.map((step, i) => (
@@ -60,9 +68,10 @@ function GameCard({ game, index }) {
   return (
     <li className="card-item" style={{ '--i': index }}>
       <Tag className={`card${open ? '' : ' card-soon'}`} {...linkProps}>
+        <span className="card-shine" aria-hidden="true" />
         <CardTop game={game} index={index} />
         <div className="card-body">
-          <h2>{game.ta}<small>{game.en}</small></h2>
+          <Title game={game} />
           {game.note && (
             <p className="note">{game.note.ta}<span>{game.note.en}</span></p>
           )}
@@ -78,7 +87,51 @@ function GameCard({ game, index }) {
   );
 }
 
+// The AED 5 Lucky Draw: the star of the page, in a Las Vegas marquee.
+function LuckyDraw({ game }) {
+  const sparks = [[8, 18], [92, 14], [14, 78], [88, 70], [50, 6], [30, 90], [72, 92], [4, 46], [96, 42]];
+  return (
+    <section className="lucky" aria-labelledby="lucky-title">
+      <svg className="bulbs" aria-hidden="true">
+        <rect className="bulbs-dim" width="100%" height="100%" rx="26" />
+        <rect className="bulbs-on" width="100%" height="100%" rx="26" />
+      </svg>
+      {sparks.map(([x, y], i) => <i key={i} className="spark" style={{ left: `${x}%`, top: `${y}%`, '--s': i }} aria-hidden="true" />)}
+
+      <div className="lucky-inner">
+        <div className="lucky-stage">
+          <span className="rays" aria-hidden="true" />
+          <span className="halo" aria-hidden="true" />
+          <img className="prize" src={game.img} alt="Lucky Draw prize hamper" fetchPriority="high" />
+          <span className="chip" aria-label="AED 5 ticket">
+            <span className="chip-face"><small>AED</small>5</span>
+          </span>
+        </div>
+
+        <div className="lucky-text">
+          <p className="marquee-top"><span>★</span> ஜாக்பாட் · Jackpot <span>★</span></p>
+          <h2 id="lucky-title" className="lucky-title">
+            <span className="lt-ta">{game.ta}</span>
+            <span className="lt-en">Lucky Draw</span>
+          </h2>
+          <p className="mega"><b>3</b> மெகா பரிசுகள் <span>· 3 Mega Prizes</span></p>
+          <div className="ticket">
+            <span className="ticket-price"><small>AED</small>5</span>
+            <span className="ticket-text">{game.note.ta}<small>{game.note.en}</small></span>
+          </div>
+          <a className="cta cta-lucky" href={game.form} target="_blank" rel="noopener" aria-label="Lucky Draw – register">
+            இப்போதே பதிவு செய்க · Register now <i aria-hidden="true">→</i>
+          </a>
+          <p className="lucky-who">{game.who.ta} · {game.who.en}</p>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export default function Page() {
+  const raffle = GAMES.find((g) => g.id === 'raffle');
+  const others = GAMES.filter((g) => g !== raffle);
   return (
     <div className="page">
       <header className="top">
@@ -90,16 +143,15 @@ export default function Page() {
       <section className="hero">
         <h1>விளையாட்டுப் போட்டிகள்<small>ATS Games &amp; Registration</small></h1>
         <p className="date">{EVENT.ta} · {EVENT.en}</p>
-        <p className="hint">
-          <span>விளையாட்டைத் தொட்டு பதிவு செய்யுங்கள்</span>
-          Tap a game to register
-        </p>
       </section>
 
       <main>
-        <ol className="cards">
-          {GAMES.map((g, i) => <GameCard key={g.id} game={g} index={i} />)}
-        </ol>
+        <LuckyDraw game={raffle} />
+        <MoreGames count={others.length}>
+          <ol className="cards">
+            {others.map((g, i) => <GameCard key={g.id} game={g} index={i} />)}
+          </ol>
+        </MoreGames>
       </main>
 
       <div className="strip" aria-hidden="true">

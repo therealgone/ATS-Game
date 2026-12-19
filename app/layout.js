@@ -2,7 +2,7 @@ import './globals.css';
 
 export const metadata = {
   title: 'ATS விளையாட்டுகள் – Games · ATS Muperum Vizha',
-  description: 'Register for the ATS Muperum Vizha games: 15 Relatives Team Game, Lucky Draw, Music with Cone and Find the Partner.',
+  description: 'Register for the ATS Muperum Vizha games: 15 Relatives Team Game, the AED 5 Lucky Draw, 15 Relatives Team Game, Musical Cone and Find the Partner.',
   icons: { icon: '/img/favicon.png' },
 };
 
