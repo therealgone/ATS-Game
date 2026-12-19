@@ -75,9 +75,6 @@ function GameCard({ game, index }) {
           {game.note && (
             <p className="note">{game.note.ta}<span>{game.note.en}</span></p>
           )}
-          {game.coordinator && (
-            <p className="coord">ஒருங்கிணைப்பாளர் · Coordinator: <b>{game.coordinator}</b></p>
-          )}
           <span className="cta">
             {open ? <>பதிவு செய்க · Register <i aria-hidden="true">→</i></> : <>விரைவில் · Opening soon</>}
           </span>
@@ -111,7 +108,7 @@ function LuckyDraw({ game }) {
         <div className="lucky-text">
           <p className="marquee-top"><span>★</span> ஜாக்பாட் · Jackpot <span>★</span></p>
           <h2 id="lucky-title" className="lucky-title">
-            <span className="lt-ta">{game.ta}</span>
+            {game.ta && <span className="lt-ta">{game.ta}</span>}
             <span className="lt-en">Lucky Draw</span>
           </h2>
           <p className="mega"><b>3</b> மெகா பரிசுகள் <span>· 3 Mega Prizes</span></p>
