@@ -147,7 +147,7 @@ export default function Page() {
 
       <main>
         <LuckyDraw game={raffle} />
-        <MoreGames count={others.length}>
+        <MoreGames previews={others.map(({ id, ta, en, img }) => ({ id, ta, en, img }))}>
           <ol className="cards">
             {others.map((g, i) => <GameCard key={g.id} game={g} index={i} />)}
           </ol>

@@ -295,24 +295,73 @@ footer { text-align: center; padding: 10px 18px 34px; }
 @keyframes sweep { 0%, 40% { transform: translateX(-150%) skewX(-20deg); } 100% { transform: translateX(400%) skewX(-20deg); } }
 .lucky-who { margin: 0; font-size: 13px; color: var(--muted); }
 
-/* ---------- View more games ---------- */
-.more { margin-top: 30px; display: grid; justify-items: center; }
-.more-btn {
-  display: inline-flex; flex-direction: column; align-items: center; gap: 2px; padding: 12px 26px 8px; border-radius: 999px; cursor: pointer;
-  border: 1.5px solid var(--gold); background: rgb(0 0 0 / 0.3); color: var(--gold-soft); font: 700 15px "Noto Sans Tamil", sans-serif;
-  box-shadow: 0 0 0 5px rgb(246 196 83 / 0.08); transition: background 0.3s, transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s;
+/* ---------- More games: preview panel ---------- */
+.more { margin-top: 34px; display: grid; justify-items: center; scroll-margin-top: 12px; }
+.teaser {
+  position: relative; width: 100%; overflow: hidden; text-align: center;
+  padding: 26px 16px 22px; border-radius: 30px;
+  border: 1.5px solid rgb(246 196 83 / 0.6);
+  background:
+    radial-gradient(90% 60% at 50% 0%, rgb(246 196 83 / 0.16), transparent 70%),
+    linear-gradient(180deg, rgb(116 25 95 / 0.55), rgb(28 2 23 / 0.95));
+  box-shadow: 0 0 0 5px rgb(246 196 83 / 0.08), 0 24px 50px rgb(0 0 0 / 0.45);
+  animation: rise 0.8s 0.15s cubic-bezier(0.2, 0.9, 0.3, 1) both;
 }
-.more-btn:hover { background: rgb(246 196 83 / 0.14); transform: translateY(-2px); box-shadow: 0 0 0 7px rgb(246 196 83 / 0.12), 0 12px 30px -10px rgb(246 196 83 / 0.5); }
-.more-label { display: inline-flex; align-items: center; gap: 8px; }
-.more-label b { display: inline-grid; place-items: center; min-width: 24px; height: 24px; padding: 0 6px; border-radius: 999px; background: var(--gold); color: var(--plum-800); font-size: 13px; }
-.more-btn i { font-style: normal; font-size: 20px; line-height: 0.8; color: var(--gold); animation: nudge 1.6s ease-in-out infinite; transition: rotate 0.4s; }
-.more-btn.is-open i { rotate: 180deg; animation: none; }
+.teaser::before { /* slow light passing over the panel */
+  content: ""; position: absolute; inset: 0 auto 0 0; width: 30%; pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgb(255 240 190 / 0.12), transparent);
+  animation: sweep 5s ease-in-out infinite;
+}
+.teaser-kicker { margin: 0; display: inline-block; padding: 5px 14px; border-radius: 999px; background: var(--gold); color: var(--plum-800);
+  font-weight: 800; font-size: 13px; animation: wiggle 3s ease-in-out infinite; }
+@keyframes wiggle { 0%, 80%, 100% { transform: rotate(0); } 85% { transform: rotate(-4deg); } 90% { transform: rotate(4deg); } 95% { transform: rotate(-2deg); } }
+.teaser-title { margin: 12px 0 0; display: flex; flex-direction: column; align-items: center; font-weight: 800; font-size: clamp(26px, 7vw, 36px); line-height: 1.25; color: var(--gold); }
+.teaser-title small { margin-top: 4px; font: 700 13px Cinzel, serif; letter-spacing: 2px; text-transform: uppercase; color: var(--gold-soft); }
+
+.peek { list-style: none; margin: 20px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.peek li { animation: popin 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) both; animation-delay: calc(0.3s + var(--i) * 0.12s); }
+.peek-tile {
+  width: 100%; height: 100%; display: flex; flex-direction: column; padding: 0; cursor: pointer; overflow: hidden; text-align: center;
+  border-radius: 20px; border: 1.5px solid rgb(246 196 83 / 0.45); background: rgb(0 0 0 / 0.28); color: inherit; font: inherit;
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.3s, box-shadow 0.3s;
+}
+.peek-tile:hover, .peek-tile:focus-visible { transform: translateY(-5px) rotate(-1deg); border-color: var(--gold); box-shadow: 0 14px 30px -10px rgb(246 196 83 / 0.45); outline: none; }
+.peek li:nth-child(2) .peek-tile:hover { transform: translateY(-5px) rotate(1deg); }
+.peek-photo { position: relative; display: grid; place-items: end center; aspect-ratio: 1; overflow: hidden;
+  background: radial-gradient(closest-side at 50% 65%, rgb(246 196 83 / 0.35), transparent 75%), url(/img/mandala.webp) center / 170% auto no-repeat, var(--plum-700); }
+.peek-photo img { width: 90%; height: 90%; object-fit: contain; object-position: bottom; filter: drop-shadow(0 8px 12px rgb(0 0 0 / 0.5)); transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1); }
+.peek-tile:hover .peek-photo img { transform: scale(1.1); }
+.peek-name { display: flex; flex-direction: column; justify-content: center; flex: 1; padding: 8px 6px 10px; font-weight: 800; font-size: clamp(12px, 3.4vw, 15px); line-height: 1.3; color: var(--cream); }
+.peek-name small { margin-top: 2px; font-weight: 600; font-size: clamp(10px, 2.8vw, 12px); color: var(--gold-soft); }
+
+.more-btn {
+  position: relative; overflow: hidden; isolation: isolate;
+  margin-top: 20px; width: 100%; max-width: 460px; min-height: 64px; padding: 10px 24px; border: 0; border-radius: 999px; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center; gap: 14px;
+  background: linear-gradient(180deg, #ffe08a, var(--gold) 45%, var(--gold-deep)); color: var(--plum-800);
+  font: 800 17px/1.2 "Noto Sans Tamil", sans-serif;
+  box-shadow: 0 5px 0 #9a6410, 0 14px 30px -6px rgb(246 196 83 / 0.55);
+  animation: glowbtn 2.2s ease-in-out infinite;
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.more-btn::after { content: ""; position: absolute; z-index: -1; inset: 0 auto 0 0; width: 35%; background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.6), transparent); transform: translateX(-150%) skewX(-20deg); animation: sweep 3s 1s ease-in-out infinite; }
+.more-btn:hover { transform: translateY(-3px) scale(1.02); }
+.more-btn:active { transform: translateY(2px); box-shadow: 0 2px 0 #9a6410; }
+.more-btn span { display: flex; flex-direction: column; align-items: center; }
+.more-btn small { font: 700 12.5px Cinzel, serif; letter-spacing: 1.5px; text-transform: uppercase; }
+.more-btn i { display: grid; place-items: center; width: 38px; height: 38px; flex: none; border-radius: 50%; background: var(--plum-800); color: var(--gold); font-style: normal; font-size: 20px; animation: nudge 1.4s ease-in-out infinite; }
 @keyframes nudge { 50% { transform: translateY(4px); } }
+
+.more-head { margin: 0; display: flex; flex-direction: column; align-items: center; font-weight: 800; font-size: clamp(26px, 7vw, 36px); color: var(--gold); animation: popin 0.5s both; }
+.more-head small { margin-top: 2px; font: 700 13px Cinzel, serif; letter-spacing: 2px; text-transform: uppercase; color: var(--gold-soft); }
 .more-list { width: 100%; scroll-margin-top: 16px; }
-.more-list .cards { margin-top: 22px; }
+.more-list .cards { margin-top: 18px; }
 .more-list .card-item { animation: popin 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) both; animation-delay: calc(var(--i) * 110ms); }
 @keyframes popin { from { opacity: 0; transform: translateY(30px) scale(0.9); } }
 @media (min-width: 980px) { .more-list .cards { grid-template-columns: repeat(3, 1fr); } }
+.more-hide { margin-top: 18px; min-height: 44px; padding: 8px 20px; border-radius: 999px; border: 1px solid rgb(246 196 83 / 0.5); background: rgb(0 0 0 / 0.25); color: var(--gold-soft); font: 700 14px "Noto Sans Tamil", sans-serif; cursor: pointer; }
+.more-hide:hover { background: rgb(246 196 83 / 0.12); }
+@media (min-width: 820px) { .teaser { padding: 34px 40px 30px; } .peek { gap: 18px; max-width: 760px; margin-inline: auto; } }
 
 /* ---------- lights and motion on every game card ---------- */
 .card { position: relative; isolation: isolate; transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s, border-color 0.3s; }
@@ -336,3 +385,5 @@ a.card:hover, .card-steps:hover { transform: translateY(-6px); }
 .mega { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 6px; }
 .mega span { white-space: nowrap; }
 @media (min-width: 820px) { .mega { justify-content: flex-start; } }
+.more-btn { font-size: 15.5px; padding: 10px 18px; gap: 12px; }
+.more-btn span { white-space: nowrap; }
